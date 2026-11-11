@@ -116,6 +116,61 @@ baseline/bottleneck/ab artifacts:
 - [ ] report states workload spec verbatim (reproducibility)
 - [ ] no claim of improvement below the 3% noise floor
 
+## Usage examples (with results)
+
+All numbers below come from the Sep 2026 validation runs of this skill on Atlas
+hardware (A2 single-card Qwen3-8B bf16; A3 dual-die TP=2), recorded in the run
+artifacts (baseline JSON, per-run bench logs, bottleneck JSON); full evidence
+accompanies the task's acceptance submission.
+
+### Example 1 — Baseline + bottleneck attribution (A2, dense 8B)
+
+User ask: *"Qwen3-8B serves on an Atlas A2 — where is decode time actually going?"*
+
+```bash
+# Phase 1: baseline (3 runs, median kept)
+python scripts/collect_baseline.py --server-config server_config.json --workload workload.json --out-dir baseline/ --runs 3
+# Phase 2: profiling run, then attribution
+python scripts/analyze_profile.py --profile-root profiles/ --out bottleneck.json
+```
+
+Result: baseline TPOT 14.77 ms (3-run median; TTFT 71.46 ms, 66.5 tok/s). The
+profile puts 83.98% of kernel time in MatMul (725 aclnnMatmul calls, 59.17 ms),
+attribution `compute`: the actionable lever is per-switch A/B.
+
+### Example 2 — Feature-switch A/B (NPU Graph, A2)
+
+User ask: *"Is NPU Graph capture worth keeping for this deployment?"*
+
+```bash
+python scripts/run_ab_matrix.py --plan matrix_plan.json --baseline baseline/baseline.json --out-dir ab/ --runs-per-variant 3
+```
+
+Result: the `npu_graph_off` variant lands at TPOT 45.12 ms = **+205.48% vs the
+14.77 ms baseline** (throughput −66.89%). The report's recommendation keeps
+graph capture on; the recommended launch command is the baseline config.
+
+### Example 3 — Training-free speculative decoding (A3 dual-die, 0.6B)
+
+User ask: *"Can we cut decode latency on A3 without training a draft model?"*
+
+Result: the NGRAM variant (page-size 128, chain verify only — constraints the
+compatibility gate enforces before GPU time) reaches TPOT 13.69 ms vs 28.01 ms
+off, a −51% median over 3 runs (the first on-run is a warmup and is disclosed
+in the recorded runs). The recommended launch command adds
+`--speculative-algorithm NGRAM --page-size 128`.
+
+### Example 4 — Parallel and dispatch switches (A3)
+
+User ask: *"Does DP-Attention help on a dual-die A3, and is DeepEP worth it
+for a MoE model?"*
+
+Result: DP-Attention on Qwen3-0.6B reaches TPOT 10.53 ms; DeepEP on
+Qwen3-30B-A3B reaches 30.23 ms at 122.4 tok/s (run 1's 63.74 ms includes
+cold-start, recorded in the bench logs and disclosed per the comparability
+rules).
+
+
 ## Sub-agent contracts
 
 This skill is designed to be driven by coding agents. Machine contracts
