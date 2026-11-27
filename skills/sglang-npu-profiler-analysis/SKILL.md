@@ -91,7 +91,7 @@ Run the helper script on the `ASCEND_PROFILER_OUTPUT` directory:
 ```bash
 # Expand the real ASCEND_PROFILER_OUTPUT path first (shell glob, not Python).
 TRACE_DIR=$(echo ./sglang_profile/*/*_ascend_pt/ASCEND_PROFILER_OUTPUT | awk '{print $1}')
-python .claude/skills/sglang-npu-profiler-analysis/scripts/summarize_npu_trace.py \
+python skills/sglang-npu-profiler-analysis/scripts/summarize_npu_trace.py \
   --trace-dir "$TRACE_DIR" \
   --top 20 \
   --markdown-out ./npu_profile_report.md
@@ -140,6 +140,30 @@ When porting this workflow off Ascend:
 5. Store before/after artifacts under `out/<issue>/profiles/{baseline,tuned}/`.
 
 For cross-framework torch-profiler triage on existing `trace.json`, also see `.claude/skills/llm-torch-profiler-analysis/`.
+
+## Usage cases and results (field-validated)
+
+Numbers below come from Ascend/sglang#1102 validation (Atlas 800T A2 + cannlab-11). Upstream packaging: sgl-project/sglang#36091.
+
+### 1. Live serve `/start_profile` (Atlas 800T A2, Qwen2.5-0.5B-Instruct)
+
+Ask: where does time go on a real SGLang serve profile?
+
+1. `sglang serve` with `SGLANG_TORCH_PROFILER_DIR`
+2. `POST /start_profile` (`num_steps=5`) + 6× `/generate`
+3. `summarize_npu_trace.py --trace-dir "$TRACE_DIR" --top 20 --markdown-out ./npu_profile_report.md`
+
+Result: **PASS**. `operator_details.csv` ~36 MB. Top operators: `scheduler.run_batch` 5.014 ms → `step[EXTEND bs=1 toks=11]` 2.876 ms → `step[DECODE bs=2]` 2.502 ms. Top kernels: `IndexPut` / `alloc_extend_kernel` / `MatMul`. Conclusion: scheduling/decode-step frames dominate first — tune batching / graph decode sizes before chasing pure matmul fusion.
+
+### 2. cannlab-11 serve E2E retest (torch 2.10 + torch_npu 2.10.0.post6)
+
+Same workflow via `/start_profile` + 8× `/generate`.
+
+Result: **`SERVE_PROFILE_E2E_PASS`**. `/start_profile` HTTP 200; all generates 200; `operator_details.csv` ≈ 68 MB; top operators `scheduler.run_batch` / `step[DECODE bs=1]`, then `aten::matmul` / `aclnnMatmul`; top kernels `aclnnMatmul_MatMulCommon_MatMulV2`, `alloc_extend_kernel`.
+
+### 3. Summarizer smoke (synthetic CSV)
+
+Feed a tiny fake `ASCEND_PROFILER_OUTPUT`. Result: top operators/kernels tables generated correctly (CI-style dry-run for the script).
 
 ## Quality Gates
 
