@@ -55,9 +55,9 @@ through the paged pool.
 ## Operator selection (why FIA TND, not prompt-flash-attention)
 
 The issue suggests `torch.ops.npu.npu_prompt_flash_attention` or
-`F.scaled_dot_product_attention`. We chose
-`torch.ops.npu.npu_fused_infer_attention_score` with `input_layout="TND"`
-over the raw (unpaged) K/V:
+`F.scaled_dot_product_attention`. We chose the repo's
+`fused_infer_attention_score` wrapper (sgl_kernel_npu) with
+`input_layout="TND"` over the raw (unpaged) K/V:
 
 - The repo already uses this exact invocation for raw-K/V attention in the
   GLM-4.7-Flash branch of the same file — precedent, tested shapes, known
