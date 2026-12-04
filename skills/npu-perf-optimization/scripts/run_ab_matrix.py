@@ -93,6 +93,16 @@ COMPAT_RULES = [
 ]
 
 
+def _normalize_flag(flag):
+    """Canonical sglang CLI spelling: leading `--`, words joined by hyphens.
+
+    Plan keys and base-command tokens are normalized before any matching, so
+    `enable_dp_attention`, `enable-dp-attention` and `--enable-dp-attention`
+    are one and the same flag and no spelling can slip past COMPAT_RULES.
+    """
+    return "--" + flag.lstrip("-").replace("_", "-")
+
+
 def _remove_flag(cmd, name):
     """Remove a flag and all of its trailing values (tokens until the next flag)."""
     if name not in cmd:
@@ -107,23 +117,23 @@ def validate_variant(base_cfg, overrides):
     """Apply overrides to a copy of the base server config; return (cfg, errors)."""
     cfg = copy.deepcopy(base_cfg)
     cmd = cfg["launch_command"]
+    # normalize the base command's flag spelling as well, so compat rules
+    # match regardless of how the caller wrote them
+    cmd[:] = [_normalize_flag(t) if t.startswith("--") else t for t in cmd]
     for flag, value in overrides.get("launch_args", {}).items():
-        name = flag if flag.startswith("--") else f"--{flag}"
-        if value is None:                       # None removes the flag + its value(s)
+        name = _normalize_flag(flag)
+        if value is None or value is False:      # remove the flag + its value(s)
             _remove_flag(cmd, name)
             continue
-        if value == "":                          # empty string = boolean toggle (bare flag)
-            _remove_flag(cmd, name)
+        if value is True or value == "":         # boolean toggle -> bare flag
+            _remove_flag(cmd, name)              # (store_true switches take no value)
             cmd.append(name)
             continue
-        if name in cmd:
-            i = cmd.index(name)
-            cmd[i + 1] = str(value)
-        else:
-            cmd += [name, str(value)]
+        _remove_flag(cmd, name)                  # an explicit value replaces the
+        cmd += [name, str(value)]                # flag wholesale: no orphan values
+                                                 # may survive a multi-value override
     for flag in overrides.get("launch_flags_off", []):
-        name = flag if flag.startswith("--") else f"--{flag}"
-        _remove_flag(cmd, name)
+        _remove_flag(cmd, _normalize_flag(flag))
     cfg.setdefault("env", {}).update(
         {k: str(v) for k, v in overrides.get("env", {}).items()})
     for k in overrides.get("env_unset", []):

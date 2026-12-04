@@ -3,6 +3,10 @@
 Human-authoritative reference for the four switches evaluated by this skill.
 The machine-checkable subset lives in `run_ab_matrix.py::COMPAT_RULES`; when
 this document and the code disagree, fix one of them in the same PR.
+Plan keys and base-command flags are normalized to the hyphenated CLI spelling
+before validation (`enable_dp_attention` ≡ `--enable-dp-attention`); override
+value semantics (`null`/`false` → off, `true`/`""` → bare flag) are defined in
+`json-schemas.md` §G.
 
 Primary source: `docs/docs/hardware-platforms/ascend-npus/optimization/parameter_tuning.mdx`
 (official tuning guide incl. the 16×16 feature compatibility matrix) and the

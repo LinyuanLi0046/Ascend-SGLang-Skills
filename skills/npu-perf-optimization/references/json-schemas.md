@@ -109,6 +109,42 @@ pass through as `--<dashed-key> <value>`. **Frozen rule**: once the baseline is
 collected, every variant must reuse the identical object (the matrix runner
 hard-fails on mismatch).
 
+## §G `matrix_plan.json` (input to Phase 3)
+
+```jsonc
+{
+  "base_server_config": { /* §A */ },
+  "workload": { /* §F; must equal the baseline's when present */ },
+  "variants": [
+    {"name": "dpattn_dp2",
+     "overrides": {
+       // the underscore key below only demonstrates that normalization
+       // tolerates it — write hyphenated keys in real plans
+       "launch_args": {"enable_dp_attention": true, "dp-size": 2},
+       "launch_flags_off": [],            // flags to strip regardless of value
+       "env": {"SGLANG_SCHEDULER_SKIP_ALL_GATHER": "1"},
+       "env_unset": []
+     }}
+  ]
+}
+```
+
+`launch_args` value semantics (each override renders into CLI tokens). For
+boolean switches always use JSON `true`/`false` — not `1`/`0` literals, which
+render as explicit values and fail at server startup:
+
+| value | result |
+|---|---|
+| `null` or `false` | flag removed together with its values (switch off) |
+| `true` or `""` | **bare flag** appended, no value token (store_true switches take none) |
+| anything else | explicit value, stringified (`"dp-size": 2` → `--dp-size 2`); an explicit value replaces the flag wholesale, so a multi-value flag carries no orphan values |
+
+**Flag-name normalization**: keys may be written as `--enable-dp-attention`,
+`enable-dp-attention`, or `enable_dp_attention`; all forms are normalized to
+the hyphenated CLI spelling before matching, and the base `launch_command` is
+normalized the same way — so no spelling variant can bypass the compatibility
+rules. Hyphenated keys are the canonical form; prefer them in plans.
+
 ## Parsing notes (bench output drift)
 
 `collect_baseline.py::METRIC_CANDIDATES` maps our canonical names

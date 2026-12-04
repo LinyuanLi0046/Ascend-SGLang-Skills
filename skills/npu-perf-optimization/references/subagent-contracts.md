@@ -139,7 +139,9 @@ python3 scripts/run_ab_matrix.py \
 **Input contract**: `matrix_plan.json` =
 `{base_server_config: <server_config>, workload?: <must equal baseline's>,
 variants: [{name: str, overrides: {launch_args: {flag: value|null},
-launch_flags_off: [flag], env: {k:v}, env_unset: [k]}}]}`.
+launch_flags_off: [flag], env: {k:v}, env_unset: [k]}}]}` — value semantics
+(`null`/`false` → switch off, `true`/`""` → bare flag) and flag-name
+normalization per json-schemas.md §G.
 
 **Output contract**: `ab/ab_result.json` (schema §D) + per-variant logs +
 `ab/state.json` (checkpoint).

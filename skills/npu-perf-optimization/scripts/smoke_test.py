@@ -15,7 +15,7 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from collect_baseline import build_bench_command, parse_bench_output
-from run_ab_matrix import validate_variant, COMPAT_RULES
+from run_ab_matrix import validate_variant
 
 FAILED = []
 
@@ -109,6 +109,48 @@ check("multi-value flag removal clean",
       "--cuda-graph-bs" not in _c
       and not any(t in ("8", "16", "32") for t in _c)
       and "2" in _c and "6688" in _c)
+
+# boolean overrides: true -> bare flag (no "True"/"False" value tokens on the
+# command line); false -> switch removed entirely
+cfg8, _ = validate_variant(
+    base_cfg, {"launch_args": {"enable_dp_attention": True, "dp-size": 2}})
+check("bool true -> bare flag",
+      "--enable-dp-attention" in cfg8["launch_command"]
+      and not any(t in ("True", "False") for t in cfg8["launch_command"]),
+      str(cfg8["launch_command"]))
+cfg9, _ = validate_variant(
+    base_cfg, {"launch_args": {"--cuda-graph-bs": False}})
+check("bool false -> flag removed", "--cuda-graph-bs" not in cfg9["launch_command"])
+
+# spelling can no longer bypass compat rules: underscore keys normalize to the
+# hyphenated CLI form before matching
+cfg10, errors10 = validate_variant(
+    base_cfg, {"launch_args": {"enable_torch_compile": True}})
+check("underscore torch-compile still rejected",
+      any("torch-compile" in e for e in errors10), str(errors10))
+cfg11, errors11 = validate_variant(
+    base_cfg, {"launch_args": {"enable_dp_attention": True}})
+check("underscore dp-attention ok with tp>=2",
+      not any("dp-attention" in e for e in errors11)
+      and "--enable-dp-attention" in cfg11["launch_command"], str(errors11))
+
+# the base command's own spelling gets normalized the same way
+base_us = json.loads(json.dumps(base_cfg))
+base_us["launch_command"][base_us["launch_command"].index("--tp-size")] = "--tp_size"
+cfg12, _ = validate_variant(base_us, {})
+check("base cmd underscore normalized",
+      "--tp-size" in cfg12["launch_command"]
+      and "--tp_size" not in cfg12["launch_command"],
+      str(cfg12["launch_command"]))
+
+# an explicit value over a multi-value flag replaces it wholesale (no orphans)
+cfg13, errors13 = validate_variant(
+    base_cfg, {"launch_args": {"--cuda-graph-bs": 64}})
+_c = cfg13["launch_command"]
+check("multi-value override clean",
+      not errors13
+      and "--cuda-graph-bs" in _c and _c[_c.index("--cuda-graph-bs") + 1] == "64"
+      and not any(t in ("8", "16", "32") for t in _c), str(_c))
 
 # --- gen_report recommendation picking (end-to-end on fake artifacts) --------
 from gen_report import pick_recommendation, significant
