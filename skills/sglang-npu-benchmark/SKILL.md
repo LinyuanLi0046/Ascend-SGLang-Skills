@@ -22,10 +22,21 @@ The sweep expands the grid, runs each cell in an isolated server session, gates 
 HBM release / accuracy, then produces a GFM ranking report with an SLA pass/fail matrix and
 a compatibility matrix (cells that cannot run, with server-log tails).
 
-Reference implementation (config schema, sweep executor, SLA/ranking engine, 57 unit tests):
-[`benchmark/ascend_bench/`](https://github.com/sgl-project/sglang/pull/39401) in the
-`sglang-npu-bench-automation` PR. This skill teaches the methodology and pitfalls; use the
-tooling for execution when available.
+The executable tooling ships **inside this skill** under [`tooling/`](tooling/): config schema,
+sweep executor, SLA/ranking engine, cookbook configs and 57 hardware-free unit tests. It uses only
+the Python standard library plus PyYAML, imports neither `torch` nor `sglang`, and drives the
+server as a subprocess — so it works against any installed SGLang build without changing the
+framework. Nothing else needs to be installed or checked out.
+
+## Screenshots
+
+Real runs captured during validation (see `screenshots/`):
+
+| Image | Shows |
+|---|---|
+| `screenshots/01_unit_tests.png` | 57 hardware-free unit tests passing from the bundled `tooling/` |
+| `screenshots/02_dry_run.png` | grid expansion (`run_sweep.py --dry-run`) for the 35B cookbook config |
+| `screenshots/03_report.png` | a finished sweep's report: ranking, SLA matrix, provenance |
 
 ## Trigger Conditions
 
@@ -134,20 +145,22 @@ All numbers below come from the September 2026 validation sweeps on a single Atl
 (2 x 910C die, TP=2), recorded in the run manifests (`manifest.jsonl` carries the full provenance
 and per-cell metrics, so every figure is checkable).
 
-### Example 1 — Baseline a new model spec (MoE, 18-cell grid)
+### Example 1 — Baseline a new model spec (MoE)
 
 User ask: *"Benchmark Qwen3.6-35B-A3B BF16 on this A3 and pick the best config under p99 TPOT <= 100 ms."*
 
 ```bash
 # 1) confirm the grid before spending NPU hours (prints 18 cells)
-python benchmark/ascend_bench/run_sweep.py \
-  --config benchmark/ascend_bench/configs/cookbook/qwen3.6-35b-a3b-bf16.yaml \
+python tooling/run_sweep.py \
+  --config tooling/configs/cookbook/qwen3-6-35b-a3b-bf16.yaml \
   --workdir /mnt/ascend_bench_runs --dry-run
 # 2) run the sweep; manifest.jsonl makes it resumable with --run-id
-python benchmark/ascend_bench/run_sweep.py \
-  --config benchmark/ascend_bench/configs/cookbook/qwen3.6-35b-a3b-bf16.yaml \
+python tooling/run_sweep.py \
+  --config tooling/configs/cookbook/qwen3-6-35b-a3b-bf16.yaml \
   --workdir /mnt/ascend_bench_runs
 ```
+
+The shipped cookbook config expands to 36 cells (2 graph-capture lists x 2 chunked-prefill sizes x 3 concurrency values x 3 repeats); the baseline below is the equivalent 18-cell sweep from the validation node (2 mem-fraction x 3 concurrency x 3 repeats).
 
 Result: 18/18 cells done, 0 failed. The report ranks `qwen3.6-35b-a3b__s01__w00__r0` first at
 395.1 tok/s (197.5 tok/s/card); concurrency 8/32/64 gives ~393 / ~955 / ~1310 tok/s; p99 TPOT
@@ -158,8 +171,8 @@ Result: 18/18 cells done, 0 failed. The report ranks `qwen3.6-35b-a3b__s01__w00_
 User ask: *"Which mem-fraction / concurrency config should we ship for Qwen3-8B under p99 TTFT <= 2000 ms and p99 TPOT <= 100 ms?"*
 
 ```bash
-python benchmark/ascend_bench/run_sweep.py \
-  --config benchmark/ascend_bench/configs/cookbook/qwen3-8b-bf16.yaml \
+python tooling/run_sweep.py \
+  --config tooling/configs/cookbook/qwen3-8b-bf16.yaml \
   --workdir /mnt/ascend_bench_runs
 ```
 
@@ -174,7 +187,7 @@ an explanation rather than being dropped or re-scaled.
 User ask: *"Re-run the 8B grid with identical settings and diff it against the previous run."*
 
 ```bash
-python benchmark/ascend_bench/compare.py RUN_A RUN_B \
+python tooling/compare.py RUN_A RUN_B \
   --metrics output_throughput p99_ttft_ms p99_tpot_ms
 ```
 
