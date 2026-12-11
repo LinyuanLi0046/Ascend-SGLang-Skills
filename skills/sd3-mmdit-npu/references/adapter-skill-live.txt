@@ -1,0 +1,221 @@
+Script started on 2026-12-11 23:29:54+08:00 [TERM="xterm" TTY="/dev/pts/0" COLUMNS="172" LINES="67"]
+$ source /home/developer/Ascend/cann-9.1.0/set_env.sh
+$$ setenv_main
+$$ local version_dirpath install_dirpath my_ld_library_path my_path driver_install_path_param dep_hal_path
+$$ local dep_hal_name=libascend_hal.so
+$$ local dep_info_file=/etc/ascend_install.info
+$$ local is_install_driver=n
+$$ local architecture remove_regex
+$$ version_dirpath=/home/developer/Ascend/cann-9.1.0
+$$$ dirname /home/developer/Ascend/cann-9.1.0
+$$ install_dirpath=/home/developer/Ascend
+$$ remove_regex='^/home/developer/Ascend/cann[/_-]'
+$$ remove_env PATH '^/home/developer/Ascend/cann[/_-]'
+$$ local name=PATH
+$$ local 'regex=^/home/developer/Ascend/cann[/_-]'
+$$$ eval echo '${PATH}'
+$$$$ echo /home/developer/.codexline/codex-path:/home/developer/.local/bin:/opt/buildtools/Python-3.11.4/bin:/home/developer/Ascend/cann-9.1.0/bin:/home/developer/Ascend/cann-9.1.0/tools/ccec_compiler/bin:/home/developer/Ascend/cann-9.1.0/tools/profiler/bin:/home/developer/Ascend/cann-9.1.0/tools/ascend_system_advisor/asys:/home/developer/Ascend/cann-9.1.0/tools/show_kernel_debug_data:/home/developer/Ascend/cann-9.1.0/tools/msobjdump:/home/developer/.nvm/versions/node/v18.19.1/bin:/home/developer/.opencode/bin:/opt/buildtools/Python-3.11.4/bin:/home/developer/.local/bin:/home/developer/bin:/usr/local/cmake/bin:/opt/buildtools/python-3.11.4/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/jvm/default-java/bin
+$$ local env_value=/home/developer/.codexline/codex-path:/home/developer/.local/bin:/opt/buildtools/Python-3.11.4/bin:/home/developer/Ascend/cann-9.1.0/bin:/home/developer/Ascend/cann-9.1.0/tools/ccec_compiler/bin:/home/developer/Ascend/cann-9.1.0/tools/profiler/bin:/home/developer/Ascend/cann-9.1.0/tools/ascend_system_advisor/asys:/home/developer/Ascend/cann-9.1.0/tools/show_kernel_debug_data:/home/developer/Ascend/cann-9.1.0/tools/msobjdump:/home/developer/.nvm/versions/node/v18.19.1/bin:/home/developer/.opencode/bin:/opt/buildtools/Python-3.11.4/bin:/home/developer/.local/bin:/home/developer/bin:/usr/local/cmake/bin:/opt/buildtools/python-3.11.4/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/jvm/default-java/bin
+$$ read -r PATH
+$$$ echo /home/developer/.codexline/codex-path:/home/developer/.local/bin:/opt/buildtools/Python-3.11.4/bin:/home/developer/Ascend/cann-9.1.0/bin:/home/developer/Ascend/cann-9.1.0/tools/ccec_compiler/bin:/home/developer/Ascend/cann-9.1.0/tools/profiler/bin:/home/developer/Ascend/cann-9.1.0/tools/ascend_system_advisor/asys:/home/developer/Ascend/cann-9.1.0/tools/show_kernel_debug_data:/home/developer/Ascend/cann-9.1.0/tools/msobjdump:/home/developer/.nvm/versions/node/v18.19.1/bin:/home/developer/.opencode/bin:/opt/buildtools/Python-3.11.4/bin:/home/developer/.local/bin:/home/developer/bin:/usr/local/cmake/bin:/opt/buildtools/python-3.11.4/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/jvm/default-java/bin
+$$$ tr : '\n'
+$$$ grep -v -E '^/home/developer/Ascend/cann[/_-]'
+$$$ tr '\n' :
+$$$ sed 's/:$//'
+$$ export PATH
+$$ remove_env LD_LIBRARY_PATH '^/home/developer/Ascend/cann[/_-]'
+$$ local name=LD_LIBRARY_PATH
+$$ local 'regex=^/home/developer/Ascend/cann[/_-]'
+$$$ eval echo '${LD_LIBRARY_PATH}'
+$$$$ echo /home/sd3-npu-validation/ui-capture/root/usr/lib/aarch64-linux-gnu
+$$ local env_value=/home/sd3-npu-validation/ui-capture/root/usr/lib/aarch64-linux-gnu
+$$ read -r LD_LIBRARY_PATH
+$$$ echo /home/sd3-npu-validation/ui-capture/root/usr/lib/aarch64-linux-gnu
+$$$ tr : '\n'
+$$$ grep -v -E '^/home/developer/Ascend/cann[/_-]'
+$$$ tr '\n' :
+$$$ sed 's/:$//'
+$$ export LD_LIBRARY_PATH
+$$ remove_env PYTHONPATH '^/home/developer/Ascend/cann[/_-]'
+$$ local name=PYTHONPATH
+$$ local 'regex=^/home/developer/Ascend/cann[/_-]'
+$$$ eval echo '${PYTHONPATH}'
+$$$$ echo /home/developer/Ascend/cann-9.1.0/python/site-packages:/home/developer/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe:
+$$ local env_value=/home/developer/Ascend/cann-9.1.0/python/site-packages:/home/developer/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe:
+$$ read -r PYTHONPATH
+$$$ echo /home/developer/Ascend/cann-9.1.0/python/site-packages:/home/developer/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe:
+$$$ tr : '\n'
+$$$ grep -v -E '^/home/developer/Ascend/cann[/_-]'
+$$$ tr '\n' :
+$$$ sed 's/:$//'
+$$ export PYTHONPATH
+$$ my_ld_library_path=/home/sd3-npu-validation/ui-capture/root/usr/lib/aarch64-linux-gnu
+$$ '[' '!' -z /home/sd3-npu-validation/ui-capture/root/usr/lib/aarch64-linux-gnu ']'
+$$$ echo /home/sd3-npu-validation/ui-capture/root/usr/lib/aarch64-linux-gnu
+$$$ tr : ' '
+$$ my_ld_library_path=/home/sd3-npu-validation/ui-capture/root/usr/lib/aarch64-linux-gnu
+$$ for my_path in ${my_ld_library_path}
+$$ echo /home/sd3-npu-validation/ui-capture/root/usr/lib/aarch64-linux-gnu
+$$ grep -q driver
+$$ '[' -f /etc/ascend_install.info ']'
+$$$ grep -iw driver_install_path_param /etc/ascend_install.info
+$$$ cut --only-delimited -d= -f2-
+$$ driver_install_path_param=/usr/local/Ascend
+$$ '[' '!' -z /usr/local/Ascend ']'
+$$ my_path=/usr/local/Ascend/driver/lib64
+$$ '[' -d /usr/local/Ascend/driver/lib64 ']'
+$$$ find /usr/local/Ascend/driver/lib64 -name libascend_hal.so
+$$ dep_hal_path=/usr/local/Ascend/driver/lib64/driver/libascend_hal.so
+$$ '[' '!' -z /usr/local/Ascend/driver/lib64/driver/libascend_hal.so ']'
+$$ is_install_driver=y
+$$ case ":$PATH:" in
+$$ command -v ldconfig
+$$ ldconfig -p
+$$ grep -q -- libascend_hal.so
+$$ command -v arch
+$$$ arch
+$$ architecture=aarch64
+$$ prepend_env PATH /home/developer/Ascend/cann-9.1.0/bin:/home/developer/Ascend/cann-9.1.0/tools/ccec_compiler/bin:/home/developer/Ascend/cann-9.1.0/tools/profiler/bin:/home/developer/Ascend/cann-9.1.0/tools/ascend_system_advisor/asys:/home/developer/Ascend/cann-9.1.0/tools/show_kernel_debug_data:/home/developer/Ascend/cann-9.1.0/tools/msobjdump
+$$ local name=PATH
+$$ local value=/home/developer/Ascend/cann-9.1.0/bin:/home/developer/Ascend/cann-9.1.0/tools/ccec_compiler/bin:/home/developer/Ascend/cann-9.1.0/tools/profiler/bin:/home/developer/Ascend/cann-9.1.0/tools/ascend_system_advisor/asys:/home/developer/Ascend/cann-9.1.0/tools/show_kernel_debug_data:/home/developer/Ascend/cann-9.1.0/tools/msobjdump
+$$$ eval echo '${PATH}'
+$$$$ echo /home/developer/.codexline/codex-path:/home/developer/.local/bin:/opt/buildtools/Python-3.11.4/bin:/home/developer/.nvm/versions/node/v18.19.1/bin:/home/developer/.opencode/bin:/opt/buildtools/Python-3.11.4/bin:/home/developer/.local/bin:/home/developer/bin:/usr/local/cmake/bin:/opt/buildtools/python-3.11.4/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/jvm/default-java/bin
+$$ local env_value=/home/developer/.codexline/codex-path:/home/developer/.local/bin:/opt/buildtools/Python-3.11.4/bin:/home/developer/.nvm/versions/node/v18.19.1/bin:/home/developer/.opencode/bin:/opt/buildtools/Python-3.11.4/bin:/home/developer/.local/bin:/home/developer/bin:/usr/local/cmake/bin:/opt/buildtools/python-3.11.4/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/jvm/default-java/bin
+$$ '[' /home/developer/.codexline/codex-path:/home/developer/.local/bin:/opt/buildtools/Python-3.11.4/bin:/home/developer/.nvm/versions/node/v18.19.1/bin:/home/developer/.opencode/bin:/opt/buildtools/Python-3.11.4/bin:/home/developer/.local/bin:/home/developer/bin:/usr/local/cmake/bin:/opt/buildtools/python-3.11.4/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/jvm/default-java/bin = '' ']'
+$$ read -r PATH
+$$ export PATH
+$$ prepend_env LD_LIBRARY_PATH /home/developer/Ascend/cann-9.1.0/lib64:/home/developer/Ascend/cann-9.1.0/lib64/plugin/opskernel:/home/developer/Ascend/cann-9.1.0/lib64/plugin/nnengine:/home/developer/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver
+$$ local name=LD_LIBRARY_PATH
+$$ local value=/home/developer/Ascend/cann-9.1.0/lib64:/home/developer/Ascend/cann-9.1.0/lib64/plugin/opskernel:/home/developer/Ascend/cann-9.1.0/lib64/plugin/nnengine:/home/developer/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver
+$$$ eval echo '${LD_LIBRARY_PATH}'
+$$$$ echo /home/sd3-npu-validation/ui-capture/root/usr/lib/aarch64-linux-gnu
+$$ local env_value=/home/sd3-npu-validation/ui-capture/root/usr/lib/aarch64-linux-gnu
+$$ '[' /home/sd3-npu-validation/ui-capture/root/usr/lib/aarch64-linux-gnu = '' ']'
+$$ read -r LD_LIBRARY_PATH
+$$ export LD_LIBRARY_PATH
+$$ export PYTHONPATH=/home/developer/Ascend/cann-9.1.0/python/site-packages:/home/developer/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe:
+$$ PYTHONPATH=/home/developer/Ascend/cann-9.1.0/python/site-packages:/home/developer/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe:
+$$ '[' y = n ']'
+$$ export ASCEND_OPP_PATH=/home/developer/Ascend/cann-9.1.0/opp
+$$ ASCEND_OPP_PATH=/home/developer/Ascend/cann-9.1.0/opp
+$$ export ASCEND_AICPU_PATH=/home/developer/Ascend/cann-9.1.0
+$$ ASCEND_AICPU_PATH=/home/developer/Ascend/cann-9.1.0
+$$ export TOOLCHAIN_HOME=/home/developer/Ascend/cann-9.1.0/toolkit
+$$ TOOLCHAIN_HOME=/home/developer/Ascend/cann-9.1.0/toolkit
+$$ export ASCEND_HOME_PATH=/home/developer/Ascend/cann-9.1.0
+$$ ASCEND_HOME_PATH=/home/developer/Ascend/cann-9.1.0
+$$ export ASCEND_TOOLKIT_HOME=/home/developer/Ascend/cann-9.1.0
+$$ ASCEND_TOOLKIT_HOME=/home/developer/Ascend/cann-9.1.0
+$$ prepend_env CMAKE_PREFIX_PATH /home/developer/Ascend/cann-9.1.0/lib64/cmake
+$$ local name=CMAKE_PREFIX_PATH
+$$ local value=/home/developer/Ascend/cann-9.1.0/lib64/cmake
+$$$ eval echo '${CMAKE_PREFIX_PATH}'
+$$$$ echo /home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake:/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake:/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake
+$$ local env_value=/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake:/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake:/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake
+$$ '[' /home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake:/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake:/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake = '' ']'
+$$ read -r CMAKE_PREFIX_PATH
+$$ export CMAKE_PREFIX_PATH
+$$ prepend_env CMAKE_PREFIX_PATH /home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake
+$$ local name=CMAKE_PREFIX_PATH
+$$ local value=/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake
+$$$ eval echo '${CMAKE_PREFIX_PATH}'
+$$$$ echo /home/developer/Ascend/cann-9.1.0/lib64/cmake:/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake:/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake:/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake
+$$ local env_value=/home/developer/Ascend/cann-9.1.0/lib64/cmake:/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake:/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake:/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake
+$$ '[' /home/developer/Ascend/cann-9.1.0/lib64/cmake:/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake:/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake:/home/developer/Ascend/cann-9.1.0/compiler/tikcpp/ascendc_kernel_cmake:/home/developer/Ascend/cann-9.1.0/toolkit/tools/tikicpulib/lib/cmake:/home/developer/Ascend/cann-9.1.0/lib64/cmake = '' ']'
+$$ read -r CMAKE_PREFIX_PATH
+$$ export CMAKE_PREFIX_PATH
+$ export ASCEND_RT_VISIBLE_DEVICES=1 PYTHONPATH=/home/sglang/python HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+$ ASCEND_RT_VISIBLE_DEVICES=1
+$ PYTHONPATH=/home/sglang/python
+$ HF_HUB_OFFLINE=1
+$ TOKENIZERS_PARALLELISM=false
+$ export PYTHON_BIN=/home/sd3-npu-validation/venv312/bin/python-sd3
+$ PYTHON_BIN=/home/sd3-npu-validation/venv312/bin/python-sd3
+$ cd /home/sd3-npu-validation
+$ set +x
+[H[2J[3J$ date -Iseconds
+2026-12-11T23:29:54+08:00
+$ git -C /home/sd3-npu-validation/adapter-skill rev-parse HEAD
+590d622ee0d497dcb3d1aabf0fa464f15e346d40
+$ SKILL_DIR=/home/sd3-npu-validation/adapter-skill/.agents/skills/sglang-npu-adapter/claude-code/skills/sglang-npu-adapter
+$ export ASCEND_RT_VISIBLE_DEVICES=1 PYTHONPATH=/home/sglang/python HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+$ ASCEND_RT_VISIBLE_DEVICES=1
+$ PYTHONPATH=/home/sglang/python
+$ HF_HUB_OFFLINE=1
+$ TOKENIZERS_PARALLELISM=false
+$ /home/sd3-npu-validation/venv312/bin/python-sd3 /home/sd3-npu-validation/adapter-skill/.agents/skills/sglang-npu-adapter/claude-code/skills/sglang-npu-adapter/scripts/check_environment.py --output /home/sd3-npu-validation/input/environment-review3.json --quiet
+$ tee /home/sd3-npu-validation/ui-capture/environment-full-stdout.json
+$ jq -M '{python,packages,devices,summary}'
+[W1211 23:29:55.394028476 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+{
+  "python": {
+    "status": "ok",
+    "version": "3.12.16",
+    "message": "Python版本满足要求"
+  },
+  "packages": {
+    "torch": {
+      "status": "ok",
+      "version": "2.10.0+cpu"
+    },
+    "transformers": {
+      "status": "ok",
+      "version": "5.19.0"
+    },
+    "sglang": {
+      "status": "ok",
+      "version": "0.0.0.dev0",
+      "path": "/home/sglang/python/sglang"
+    },
+    "flashinfer": {
+      "status": "missing",
+      "version": null
+    },
+    "requests": {
+      "status": "ok",
+      "version": "2.34.2"
+    }
+  },
+  "devices": {
+    "gpu": false,
+    "npu": true,
+    "gpu_count": 0,
+    "npu_count": 1,
+    "npu_names": [
+      "Ascend910_9362"
+    ]
+  },
+  "summary": {
+    "ready": true,
+    "issues": []
+  }
+}
+$ printf 'check_environment.py pipeline exit=%s\n' 0
+check_environment.py pipeline exit=0
+$ set +x
+[H[2J[3J$ date -Iseconds
+2026-12-11T23:30:01+08:00
+$ git -C /home/sd3-npu-validation/adapter-skill rev-parse HEAD
+590d622ee0d497dcb3d1aabf0fa464f15e346d40
+$ printf 'PYTHON_BIN=%s\n' /home/sd3-npu-validation/venv312/bin/python-sd3
+PYTHON_BIN=/home/sd3-npu-validation/venv312/bin/python-sd3
+$ bash /home/sd3-npu-validation/adapter-skill/.agents/skills/sglang-npu-adapter/claude-code/skills/sglang-npu-adapter/scripts/pre-step-check.sh 2 /home/sd3-npu-validation
+[sglang-npu-adapter] Pre-Step 2 检查...
+工作目录: /home/sd3-npu-validation
+
+=== Pre-Step 2: 调用 architecture-analyst 之前 ===
+
+检查 1: device_info.json 已存在(architecture-analyst 输入)
+  ✓ 通过: device_info.json 已存在
+检查 2: input_params.json 已存在(architecture-analyst 输入)
+  ✓ 通过: input_params.json 已存在
+检查 3: last_completed_step >= 1
+  ✓ 通过: last_completed_step = 1
+
+[sglang-npu-adapter] Pre-Step 2 检查通过
+下一步: 阅读 /home/sd3-npu-validation/adapter-skill/.agents/skills/sglang-npu-adapter/claude-code/skills/sglang-npu-adapter/prompts/model_analyzer.md,调用 architecture-analyst
+$ printf 'pre-step-check.sh exit=%s\n' 0
+pre-step-check.sh exit=0
+$ set +x
+
+Script done on 2026-12-11 23:30:01+08:00 [COMMAND_EXIT_CODE="0"]
