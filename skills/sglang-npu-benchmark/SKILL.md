@@ -53,6 +53,11 @@ Real runs captured during validation (see `screenshots/`):
 - `npu-smi` available (fix PATH/LD_LIBRARY_PATH in containerized/chroot environments).
 - Offline hosts: pre-download the gsm8k eval set and model weights; use `random-ids` dataset
   (see Pitfall P5).
+- The optional gsm8k accuracy gate needs `bench_sglang.py`: resolved from
+  `ASCEND_BENCH_GSM8K_SCRIPT`, then a `gsm8k/bench_sglang.py` sibling of the tooling (or the
+  sglang-checkout layout). SGLang removed its in-tree copy in Sep 2026 (moved to sgl-eval),
+  so on newer checkouts point `ASCEND_BENCH_GSM8K_SCRIPT` at the script; when missing the
+  gate degrades to `accuracy=None` and keeps the performance data.
 
 ## Input Parameters
 

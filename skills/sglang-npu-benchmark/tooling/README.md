@@ -21,7 +21,8 @@ Core features:
   TPOT p99 as tiebreak; repeats produce mean ± std, and cells whose
   variance exceeds `cv_max` are marked unrankable rather than trusted.
 - **Accuracy smoke gate** — optional gsm8k run per cell (reuses
-  `benchmark/gsm8k/bench_sglang.py`); below-floor accuracy flags the perf
+  a `gsm8k/bench_sglang.py` sibling or `ASCEND_BENCH_GSM8K_SCRIPT`; degrades to
+  `accuracy=None` when absent); below-floor accuracy flags the perf
   data as untrustworthy.
 - **Regression diff** — `compare.py` joins two runs by `cell_hash` and
   reports deltas for baseline/regression verification.
@@ -32,19 +33,19 @@ Core features:
 
 ```bash
 # from a sglang checkout on the benchmark host
-python benchmark/ascend_bench/run_sweep.py \
-    --config benchmark/ascend_bench/configs/cookbook/qwen3-8b-bf16.yaml \
+python run_sweep.py \
+    --config configs/cookbook/qwen3-8b-bf16.yaml \
     --workdir /mnt/ascend_bench_runs
 
 # inspect what would run without launching anything
-python benchmark/ascend_bench/run_sweep.py --config <cfg> --dry-run
+python run_sweep.py --config <cfg> --dry-run
 
 # resume an interrupted run: pass the printed run_id again
-python benchmark/ascend_bench/run_sweep.py --config <cfg> --run-id <run_id> \
+python run_sweep.py --config <cfg> --run-id <run_id> \
     --workdir /mnt/ascend_bench_runs
 
 # compare two runs (regression check)
-python benchmark/ascend_bench/compare.py RUN_A RUN_B \
+python compare.py RUN_A RUN_B \
     --metrics output_throughput p99_ttft_ms p99_tpot_ms
 ```
 
