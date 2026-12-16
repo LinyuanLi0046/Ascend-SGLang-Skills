@@ -1,0 +1,133 @@
+Script started on 2026-12-11 08:47:45+08:00 [<not executed on terminal>]
+$ git -C adapter-skill rev-parse HEAD
+590d622ee0d497dcb3d1aabf0fa464f15e346d40
+$ sglang-npu-adapter/scripts/check_environment.py
+[W1211 08:47:46.631687650 FunctionLoader.cpp:48] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+{
+  "python": {
+    "status": "ok",
+    "version": "3.11.4",
+    "message": "Python版本满足要求"
+  },
+  "packages": {
+    "torch": {
+      "status": "ok",
+      "version": "2.7.1+cpu"
+    },
+    "transformers": {
+      "status": "ok",
+      "version": "5.24.0"
+    },
+    "sglang": {
+      "status": "missing",
+      "version": null
+    },
+    "flashinfer": {
+      "status": "missing",
+      "version": null
+    },
+    "requests": {
+      "status": "ok",
+      "version": "2.34.2"
+    }
+  },
+  "devices": {
+    "gpu": false,
+    "npu": true,
+    "gpu_count": 0,
+    "npu_count": 2,
+    "npu_names": [
+      "Ascend910_9362",
+      "Ascend910_9362"
+    ]
+  },
+  "memory": {
+    "total_gb": 229.44,
+    "available_gb": 210.4
+  },
+  "disk": {
+    "total_gb": 200.0,
+    "free_gb": 200.0
+  },
+  "container": {
+    "in_container": true,
+    "runtime": "docker",
+    "container_id": "26fbfa99a013a52225e52e007778ad2561ea3bc510e903aa7a5089983d6280a6",
+    "hostname": "4e82b03ad5ee4451bb4acd1b5e7788f9",
+    "image": null,
+    "key_env": {
+      "PYTHONPATH": "/home/developer/Ascend/cann-9.1.0/python/site-packages:/home/developer/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe:",
+      "LD_LIBRARY_PATH": "/home/developer/Ascend/cann-9.1.0/lib64:/home/developer/Ascend/cann-9.1.0/lib64/plugin/opskernel:/home/developer/Ascend/cann-9.1.0/lib64/plugin/nnengine:/home/developer/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64:/opt/buildtools/Python-3.11.4/lib:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64:/opt/buildtools/Python-3.11.4/lib:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/opt/buildtools/python-3.11.4/lib:",
+      "PATH": "/home/developer/Ascend/cann-9.1.0/bin:/home/developer/Ascend/cann-9.1.0/tools/ccec_compiler/bin:/home/developer/Ascend/cann-9.1.0/tools/profiler/bin:/home/developer/Ascend/cann-9.1.0/tools/ascend_system_advisor/asys:/home/developer/Ascend/cann-9.1.0/tools/show_kernel_debug_data:/home/developer/Ascend/cann-9.1.0/tools/msobjdump:/home/developer/.codexline/codex-path:/home/developer/.local/bin:/opt/buildtools/Python-3.11.4/bin:/home/developer/.nvm/versions/node/v18.19.1/bin:/home/developer/.opencode/bin:/opt/buildtools/Python-3.11.4/bin:/home/developer/.local/bin:/home/developer/bin:/usr/local/cmake/bin:/opt/buildtools/python-3.11.4/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/jvm/default-java/bin",
+      "ASCEND_HOME_PATH": "/home/developer/Ascend/cann-9.1.0",
+      "ASCEND_TOOLKIT_HOME": "/home/developer/Ascend/cann-9.1.0",
+      "ASCEND_OPP_PATH": "/home/developer/Ascend/cann-9.1.0/opp",
+      "ASCEND_AICPU_PATH": "/home/developer/Ascend/cann-9.1.0"
+    },
+    "cwd": "/home/sd3-npu-validation",
+    "user": "developer",
+    "init_process": "tini",
+    "python_executable": "/home/sd3-npu-validation/venv/bin/python"
+  },
+  "precision_fingerprint": {
+    "chip": "Ascend910*",
+    "cann_version": "unknown",
+    "torch_npu": {
+      "status": "ok",
+      "version": "2.7.1.post11",
+      "path": "/home/developer/.local/lib/python3.11/site-packages/torch_npu",
+      "patched": false
+    },
+    "sglang": {
+      "install": "not_installed",
+      "version": null
+    },
+    "site_packages": {
+      "transformers": {
+        "present": true,
+        "version": "5.24.0",
+        "path": "/home/developer/.local/lib/python3.11/site-packages/transformers/__init__.py"
+      },
+      "mindie_turbo": {
+        "present": false
+      },
+      "modelslim": {
+        "present": false
+      },
+      "ascend_nn": {
+        "present": false
+      }
+    },
+    "sys_path_anomalies": [
+      "/home/developer/Ascend/cann-9.1.0/opp/built-in/op_impl/ai_core/tbe",
+      "/opt/buildtools/Python-3.11.4/lib/python311.zip",
+      "/opt/buildtools/Python-3.11.4/lib/python3.11",
+      "/opt/buildtools/Python-3.11.4/lib/python3.11/lib-dynload",
+      "/tmp/tmp0qh1vmnh"
+    ]
+  },
+  "summary": {
+    "ready": true,
+    "issues": []
+  }
+}
+devices: Ascend910_9362, Ascend910_9362
+CUDA: False
+PyTorch: 2.7.1+cpu
+$ sglang-npu-adapter/scripts/pre-step-check.sh 2
+[sglang-npu-adapter] Pre-Step 2 检查...
+工作目录: /home/sd3-npu-validation
+
+=== Pre-Step 2: 调用 architecture-analyst 之前 ===
+
+检查 1: device_info.json 已存在(architecture-analyst 输入)
+  ✓ 通过: device_info.json 已存在
+检查 2: input_params.json 已存在(architecture-analyst 输入)
+  ✓ 通过: input_params.json 已存在
+检查 3: last_completed_step >= 1
+  ✓ 通过: last_completed_step = 1
+
+[sglang-npu-adapter] Pre-Step 2 检查通过
+下一步: 阅读 /home/sd3-npu-validation/adapter-skill/.agents/skills/sglang-npu-adapter/claude-code/skills/sglang-npu-adapter/prompts/model_analyzer.md,调用 architecture-analyst
+
+Script done on 2026-12-11 08:47:49+08:00 [COMMAND_EXIT_CODE="0"]
