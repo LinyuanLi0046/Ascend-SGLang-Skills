@@ -12,7 +12,7 @@ description: "End-to-end Ascend NPU profiling workflow for SGLang: capture trace
 - Before/after tuning graph mode, quantization, PD, speculative decoding, or MoE switches
 - When you need a **repeatable report** from `operator_details.csv` / `kernel_details.csv`
 
-Human-readable capture instructions live in [docs/.../optimization/profiling.mdx](../../../docs/docs/hardware-platforms/ascend-npus/optimization/profiling.mdx).
+Human-readable capture instructions live in [Ascend profiling](https://github.com/sgl-project/sglang/blob/main/docs/docs/hardware-platforms/ascend-npus/optimization/profiling.mdx).
 
 ## Inputs
 
@@ -36,7 +36,7 @@ Produce **one markdown report** with these sections (template: [references/repor
 6. Recommended next experiments (≤5 bullets)
 7. Optional before/after delta table when `baseline_trace_dir` is provided
 
-Optional JSON sidecar: `report.json` with the same tables for automation.
+The helper also writes a JSON sidecar next to the markdown file (`<markdown-stem>.json`) with the same tables.
 
 ## Workflow
 
@@ -127,7 +127,7 @@ Use this decision table:
 | Python stack visibility | `--cuda-graph-backend-decode=disabled` (and prefill if needed) | clearer stacks, slower decode |
 | Capture overhead debugging | `--enable-profile-cuda-graph` | `graph_capture_profile/` traces |
 
-See [NPU Graph (`--cuda-graph-bs`)](../../../docs/docs/hardware-platforms/ascend-npus/optimization/parameter_tuning.mdx).
+See [NPU Graph (`--cuda-graph-bs`)](https://github.com/sgl-project/sglang/blob/main/docs/docs/hardware-platforms/ascend-npus/optimization/parameter_tuning.mdx).
 
 ### Step 6 — Multi-hardware adaptation methodology
 
@@ -139,7 +139,7 @@ When porting this workflow off Ascend:
 4. Record incompatible activities (NPU ignores `MEM`; ROCm `RPD` is unsupported on Ascend).
 5. Store before/after artifacts under `out/<issue>/profiles/{baseline,tuned}/`.
 
-For cross-framework torch-profiler triage on existing `trace.json`, also see `.claude/skills/llm-torch-profiler-analysis/`.
+For cross-framework torch-profiler triage on existing `trace.json`, also see [llm-torch-profiler-analysis](https://github.com/sgl-project/sglang/blob/main/.agents/skills/llm-torch-profiler-analysis/SKILL.md).
 
 ## Usage cases and results (field-validated)
 
@@ -152,6 +152,8 @@ Ask: where does time go on a real SGLang serve profile?
 1. `sglang serve` with `SGLANG_TORCH_PROFILER_DIR`
 2. `POST /start_profile` (`num_steps=5`) + 6× `/generate`
 3. `summarize_npu_trace.py --trace-dir "$TRACE_DIR" --top 20 --markdown-out ./npu_profile_report.md`
+
+The summarizer sums rows that share an operator or kernel name, and Share (%) uses total time across all names. Times below are the per-invocation peaks recorded in that run, before this aggregation.
 
 Result: **PASS**. `operator_details.csv` ~36 MB. Top operators: `scheduler.run_batch` 5.014 ms → `step[EXTEND bs=1 toks=11]` 2.876 ms → `step[DECODE bs=2]` 2.502 ms. Top kernels: `IndexPut` / `alloc_extend_kernel` / `MatMul`. Conclusion: scheduling/decode-step frames dominate first — tune batching / graph decode sizes before chasing pure matmul fusion.
 
@@ -185,7 +187,7 @@ Before marking analysis complete:
 
 ## References
 
-- [Capture guide (docs)](../../../docs/docs/hardware-platforms/ascend-npus/optimization/profiling.mdx)
-- [Graph mode guide](../../../docs/docs/hardware-platforms/ascend-npus/optimization/parameter_tuning.mdx)
+- [Capture guide (docs)](https://github.com/sgl-project/sglang/blob/main/docs/docs/hardware-platforms/ascend-npus/optimization/profiling.mdx)
+- [Graph mode guide](https://github.com/sgl-project/sglang/blob/main/docs/docs/hardware-platforms/ascend-npus/optimization/parameter_tuning.mdx)
 - [Report template](references/report-template.md)
 - [Trace layout](references/npu-trace-layout.md)
