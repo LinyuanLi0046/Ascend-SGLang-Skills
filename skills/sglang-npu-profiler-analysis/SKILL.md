@@ -167,6 +167,18 @@ Result: **`SERVE_PROFILE_E2E_PASS`**. `/start_profile` HTTP 200; all generates 2
 
 Feed a tiny fake `ASCEND_PROFILER_OUTPUT`. Result: top operators/kernels tables generated correctly (CI-style dry-run for the script).
 
+### 4. A3 single-node screenshots (2026-12-23)
+
+One Ascend910 die, `Qwen3-0.6B`, `--tp-size 1 --device npu`. Capture was `POST /start_profile` with `num_steps=5`, then `summarize_npu_trace.py --top 20`.
+
+![server ready](assets/01-server-ready.png)
+
+![profiling done](assets/02-profiling-done.png)
+
+![summarize report](assets/03-summarize.png)
+
+Result: **PASS**. Log line: `Profiling done. Traces are saved to: /workspace/skill_profile/sglang_profile`. The helper wrote `npu_profile_report.md` and `npu_profile_report.json`. Operator total 3706.9 ms. Top operators: `scheduler.idle` 1590.282 ms (42.9%), `scheduler.sanity_check_cache` 383.772 ms (10.4%), `scheduler.recv_requests` 370.090 ms (10.0%). Top kernel: `aclnnMatmul_MatMulCommon_MatMulV2` 7.827 ms (54.4%). The idle share is high because this capture only sent a few short generate requests.
+
 ## Quality Gates
 
 Before marking analysis complete:
